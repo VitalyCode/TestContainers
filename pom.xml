@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>3.1.5</version> <!-- Последняя стабильная версия на 2025 г., меняй по необходимости -->
+		<relativePath/> <!-- Ищем родительский артефакт в центральном репозитории -->
+	</parent>
+
+	<groupId>com.example</groupId>
+	<artifactId>spring-boot-project</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>Spring Boot Project</name>
+	<description>Пример Spring Boot проекта с поддержкой интеграционного тестирования</description>
+
+	<properties>
+		<java.version>17</java.version> <!-- Используй соответствующую версию Java -->
+		<testcontainers.version>1.17.6</testcontainers.version> <!-- Актуальная версия TestContainers -->
+	</properties>
+
+	<dependencies>
+		<!-- Основной модуль веб-приложения -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+
+		<!-- Модуль REST-клиентов для тестирования -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- Библиотека для интеграционного тестирования -->
+		<dependency>
+			<groupId>org.testcontainers</groupId>
+			<artifactId>testcontainers</artifactId>
+			<version>${testcontainers.version}</version>
+			<scope>test</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>org.testcontainers</groupId>
+			<artifactId>testcontainers</artifactId>
+			<version>${testcontainers.version}</version>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- Новый правильный модуль для Docker Compose -->
+		<dependency>
+			<groupId>org.testcontainers</groupId>
+			<artifactId>junit-jupiter</artifactId>
+			<version>${testcontainers.version}</version>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- Остальное (логгеры и прочие опции) -->
+		<dependency>
+			<groupId>ch.qos.logback</groupId>
+			<artifactId>logback-classic</artifactId>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<!-- Базовый плагины для сборки Spring Boot приложения -->
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
